@@ -1,16 +1,18 @@
 import React from "react";
 import AdminSidebar from "../../Components/AdminSidebar";
-
+import { Link } from "react-router-dom";
 import {
     FaUsers,
-    FaWallet,
-    FaCreditCard,
     FaArrowUp,
     FaArrowDown,
-    FaMoneyBillWave,
+    FaSearch,
+    FaBell,
+    FaUserShield,
+    FaChartLine,
+    FaCreditCard,
     FaArrowRight,
     FaChartPie
-} from "react-icons/fa6";
+} from "react-icons/fa";
 
 function AdminDashboard() {
     return (
@@ -22,156 +24,148 @@ function AdminDashboard() {
 
                 {/* Topbar */}
                 <div className="admin-topbar">
-                    <div>
-                        <h1>Admin Dashboard</h1>
-                        <p>Welcome back! Here is your system overview.</p>
+
+                    <div className="admin-breadcrumb">
+                        <Link to="/">Home</Link>
+                        <span>/</span>
+                        <Link to="/admindashboard">Dashboard</Link>
+                    </div>
+
+                    <div className="admin-topbar-right">
+
+                        <div className="admin-search">
+                            <input type="text" placeholder="Search..." />
+                            <FaSearch />
+                        </div>
+
+                        <FaBell className="topbar-icon" />
+
+                        <div className="admin-profile">
+                            <FaUserShield />
+                        </div>
+
                     </div>
                 </div>
 
-                {/* Statistics Cards */}
-                <div className="admin-stats">
+                {/* Welcome Banner */}
+                <div className="admin-welcome-banner">
 
-                    <div className="admin-stat-card">
-                        <div className="stat-icon users-icon">
-                            <FaUsers />
-                        </div>
-                        <div>
-                            <p>Total Users</p>
-                            <h2>--</h2>
-                            <span>Registered users</span>
-                        </div>
+                    <div className="welcome-content">
+                        <span>ADMIN DASHBOARD</span>
+                        <h2>Welcome Admin!</h2>
+                        <p>
+                            Manage users, monitor income and expenses,
+                            and view your system activities.
+                        </p>
                     </div>
 
-                    <div className="admin-stat-card">
-                        <div className="stat-icon income-icon">
-                            <FaArrowUp />
-                        </div>
-                        <div>
-                            <p>Total Income</p>
-                            <h2>₹ --</h2>
-                            <span>All user income records</span>
-                        </div>
+                    <div className="welcome-icon">
+                        <FaChartPie />
                     </div>
 
-                    <div className="admin-stat-card">
-                        <div className="stat-icon expense-icon">
-                            <FaArrowDown />
-                        </div>
-                        <div>
-                            <p>Total Expenses</p>
-                            <h2>₹ --</h2>
-                            <span>All user expense records</span>
-                        </div>
+                </div>
+
+                {/* Overview */}
+                <div className="admin-overview-section">
+
+                    <div className="admin-section-title">
+                        <h2>Overview</h2>
+                        <p>Overall system statistics</p>
                     </div>
 
-                    <div className="admin-stat-card">
-                        <div className="stat-icon transaction-icon">
+                    <div className="admin-stats">
+
+                        <div className="admin-stat-card">
+                            <div className="stat-icon users-icon">
+                                <FaUsers />
+                            </div>
+                            <div>
+                                <p>Total Users</p>
+                                <h2>--</h2>
+                                <span>Registered users</span>
+                            </div>
+                        </div>
+
+                        <div className="admin-stat-card">
+                            <div className="stat-icon income-icon">
+                                <FaArrowUp />
+                            </div>
+                            <div>
+                                <p>Total Income</p>
+                                <h2>₹ --</h2>
+                                <span>All income records</span>
+                            </div>
+                        </div>
+
+                        <div className="admin-stat-card">
+                            <div className="stat-icon expense-icon">
+                                <FaArrowDown />
+                            </div>
+                            <div>
+                                <p>Total Expenses</p>
+                                <h2>₹ --</h2>
+                                <span>All expense records</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                {/* Bottom Sections */}
+                <div className="admin-bottom-section">
+
+                    {/* Financial Overview */}
+                    <div className="admin-panel financial-panel">
+
+                        <div className="admin-panel-heading">
+                            <div>
+                                <h2>Financial Overview</h2>
+                                <p>Income and expense summary</p>
+                            </div>
+                            <FaChartLine />
+                        </div>
+
+                        <div className="financial-summary">
+
+                            <div>
+                                <span>Total Income</span>
+                                <h3>₹ --</h3>
+                            </div>
+
+                            <div>
+                                <span>Total Expenses</span>
+                                <h3>₹ --</h3>
+                            </div>
+
+                        </div>
+
+                        <div className="admin-chart-empty">
+                            <FaChartLine />
+                            <p>No financial records available</p>
+                        </div>
+
+                    </div>
+
+                    {/* Recent Transactions */}
+                    <div className="admin-panel recent-panel">
+
+                        <div className="admin-panel-heading">
+                            <div>
+                                <h2>Recent Transactions</h2>
+                                <p>Latest user transactions</p>
+                            </div>
+
+                            <button className="view-all-btn">
+                                View All <FaArrowRight />
+                            </button>
+                        </div>
+
+                        <div className="recent-empty">
                             <FaCreditCard />
-                        </div>
-                        <div>
-                            <p>Total Transactions</p>
-                            <h2>--</h2>
-                            <span>Recorded transactions</span>
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Payment Methods */}
-                <div className="payment-section">
-
-                    <div className="admin-section-heading">
-                        <div>
-                            <h2>Payment Methods</h2>
-                            <p>Available payment methods</p>
-                        </div>
-                    </div>
-
-                    <div className="payment-method-cards">
-
-                        <div className="payment-card">
-                            <div className="payment-icon upi-icon">
-                                <FaWallet />
-                            </div>
-                            <div>
-                                <h3>UPI</h3>
-                                <h2>--</h2>
-                                <p>Transactions</p>
-                            </div>
+                            <h3>No Transactions Yet</h3>
+                            <p>Recent transactions will appear here.</p>
                         </div>
 
-                        <div className="payment-card">
-                            <div className="payment-icon credit-icon">
-                                <FaCreditCard />
-                            </div>
-                            <div>
-                                <h3>Credit Card</h3>
-                                <h2>--</h2>
-                                <p>Transactions</p>
-                            </div>
-                        </div>
-
-                        <div className="payment-card">
-                            <div className="payment-icon debit-icon">
-                                <FaCreditCard />
-                            </div>
-                            <div>
-                                <h3>Debit Card</h3>
-                                <h2>--</h2>
-                                <p>Transactions</p>
-                            </div>
-                        </div>
-
-                        <div className="payment-card">
-                            <div className="payment-icon cash-icon">
-                                <FaMoneyBillWave />
-                            </div>
-                            <div>
-                                <h3>Cash / Others</h3>
-                                <h2>--</h2>
-                                <p>Transactions</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                {/* Recent Transactions */}
-                <div className="admin-transactions">
-
-                    <div className="admin-section-heading">
-                        <div>
-                            <h2>Recent Transactions</h2>
-                            <p>Latest income and expense records</p>
-                        </div>
-
-                        <button className="view-all-btn">
-                            View All <FaArrowRight />
-                        </button>
-                    </div>
-
-                    <div className="admin-table-wrapper">
-                        <table className="admin-table">
-                            <thead>
-                                <tr>
-                                    <th>User Name</th>
-                                    <th>Category</th>
-                                    <th>Amount</th>
-                                    <th>Payment Method</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr>
-                                    <td colSpan="6" className="empty-table">
-                                        <FaChartPie />
-                                        <p>No transactions available</p>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
                     </div>
 
                 </div>
